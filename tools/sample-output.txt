@@ -1,0 +1,16 @@
+Mach-O 64-bit (little-endian)
+  CPU type:    ARM64 (subtype 0)
+  File type:   MH_EXECUTE
+  Load cmds:   5 (232 bytes)
+  Flags:       0x00200085
+  Load commands:
+    [ 0] LC_SEGMENT_64                size=152  segment __TEXT
+         segment __TEXT: vmaddr=0x100000000 vmsize=0x4000 fileoff=0 filesize=16384 sections=1
+           section __TEXT,__text: addr=0x100003f50 size=0x40 offset=0
+    [ 1] LC_UUID                      size=24  uuid 3f2a91c4-550e-4b7a-9d12-aabbccddee01
+    [ 2] LC_VERSION_MIN_IPHONEOS      size=16  platform=iOS min=17.0.0 sdk=17.0.0
+    [ 3] LC_ENCRYPTION_INFO_64        size=24  cryptoff=4096 cryptsize=12288 cryptid=0 (not encrypted)
+    [ 4] LC_CODE_SIGNATURE            size=16  dataoff=16384 datasize=10800
+  Summary:
+    Code signature: present (offset 16384, 10800 bytes)
+    Encryption:     cryptid=0 (cryptoff 4096, cryptsize 12288)
