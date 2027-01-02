@@ -1,4 +1,4 @@
-
+#!/usr/bin/env python3
 """
 macho_inspect.py -- a small, dependency-free Mach-O header inspector.
 

@@ -1,4 +1,4 @@
-
+#!/usr/bin/env python3
 """
 make_sample_macho.py -- build a minimal, synthetic 64-bit Mach-O by hand.
 
