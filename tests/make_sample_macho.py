@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """
 make_sample_macho.py -- build a minimal, synthetic 64-bit Mach-O by hand.
 
@@ -40,29 +40,29 @@ def version(major: int, minor: int, patch: int) -> int:
 
 
 def build() -> bytes:
-    # LC_SEGMENT_64 + one section_64: 72 + 80 = 152 bytes
+
     section = struct.pack(
         "<16s16sQQIIIIIIII",
         b"__text", b"__TEXT",
-        0x100003F50,          # addr
-        0x40,                 # size
-        0,                    # offset (filled in below, not load-bearing here)
-        2,                    # align (2^2)
-        0, 0,                 # reloff, nreloc
-        0x80000400,           # flags: S_ATTR_PURE_INSTRUCTIONS | S_ATTR_SOME_INSTRUCTIONS
-        0, 0, 0,              # reserved1..3
+        0x100003F50,
+        0x40,
+        0,
+        2,
+        0, 0,
+        0x80000400,
+        0, 0, 0,
     )
     segment = struct.pack(
         "<II16sQQQQiiII",
         LC_SEGMENT_64, 72 + len(section),
         b"__TEXT",
-        0x100000000,          # vmaddr
-        0x4000,               # vmsize
-        0,                    # fileoff
-        0x4000,               # filesize
-        7, 5,                 # maxprot rwx, initprot r-x
-        1,                    # nsects
-        0,                    # flags
+        0x100000000,
+        0x4000,
+        0,
+        0x4000,
+        7, 5,
+        1,
+        0,
     ) + section
 
     uuid_cmd = struct.pack(
@@ -78,16 +78,16 @@ def build() -> bytes:
 
     encryption_cmd = struct.pack(
         "<IIIIII", LC_ENCRYPTION_INFO_64, 24,
-        0x1000,               # cryptoff
-        0x3000,               # cryptsize
-        0,                    # cryptid = 0 (not encrypted)
-        0,                    # pad
+        0x1000,
+        0x3000,
+        0,
+        0,
     )
 
     codesig_cmd = struct.pack(
         "<IIII", LC_CODE_SIGNATURE, 16,
-        0x4000,               # dataoff
-        0x2A30,               # datasize
+        0x4000,
+        0x2A30,
     )
 
     commands = segment + uuid_cmd + version_cmd + encryption_cmd + codesig_cmd
@@ -96,12 +96,12 @@ def build() -> bytes:
         "<IIIIIIII",
         MH_MAGIC_64,
         CPU_TYPE_ARM64,
-        0,                    # cpusubtype
+        0,
         MH_EXECUTE,
-        5,                    # ncmds
-        len(commands),        # sizeofcmds
-        0x00200085,           # flags: MH_NOUNDEFS | MH_DYLDLINK | MH_TWOLEVEL | MH_PIE
-        0,                    # reserved
+        5,
+        len(commands),
+        0x00200085,
+        0,
     )
     return header + commands
 

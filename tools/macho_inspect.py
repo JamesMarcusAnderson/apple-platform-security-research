@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """
 macho_inspect.py -- a small, dependency-free Mach-O header inspector.
 
@@ -26,16 +26,16 @@ from __future__ import annotations
 import struct
 import sys
 
-# --------------------------------------------------------------------------
-# Constants (from <mach-o/loader.h> and <mach/machine.h>, public headers)
-# --------------------------------------------------------------------------
 
-MH_MAGIC = 0xFEEDFACE       # 32-bit, host byte order
-MH_CIGAM = 0xCEFAEDFE       # 32-bit, opposite byte order
-MH_MAGIC_64 = 0xFEEDFACF    # 64-bit, host byte order
-MH_CIGAM_64 = 0xCFFAEDFE    # 64-bit, opposite byte order
-FAT_MAGIC = 0xCAFEBABE      # universal binary, big-endian on disk
-FAT_CIGAM = 0xBEBAFECA      # universal binary, little-endian on disk
+
+
+
+MH_MAGIC = 0xFEEDFACE
+MH_CIGAM = 0xCEFAEDFE
+MH_MAGIC_64 = 0xFEEDFACF
+MH_CIGAM_64 = 0xCFFAEDFE
+FAT_MAGIC = 0xCAFEBABE
+FAT_CIGAM = 0xBEBAFECA
 FAT_MAGIC_64 = 0xCAFEBABF
 FAT_CIGAM_64 = 0xBFBAFECA
 
@@ -132,9 +132,9 @@ def load_command_name(cmd: int) -> str:
     return LOAD_COMMANDS.get(cmd, f"LC_UNKNOWN_0x{cmd:08x}")
 
 
-# --------------------------------------------------------------------------
-# Thin Mach-O parsing
-# --------------------------------------------------------------------------
+
+
+
 
 def parse_thin(data: bytes, offset: int = 0, label: str = "") -> list[str]:
     """Parse one thin Mach-O image starting at `offset`. Returns report lines."""
@@ -190,19 +190,19 @@ def parse_thin(data: bytes, offset: int = 0, label: str = "") -> list[str]:
         detail = ""
 
         extra: list[str] = []
-        if cmd in (0x1, 0x19):  # LC_SEGMENT / LC_SEGMENT_64
+        if cmd in (0x1, 0x19):
             detail = _describe_segment(body, endian, cmd == 0x19, extra)
-        elif cmd == 0x12 and cmdsize >= 24:  # LC_UUID
+        elif cmd == 0x12 and cmdsize >= 24:
             uuid_bytes = body[8:24]
             detail = "uuid " + "-".join([
                 uuid_bytes[0:4].hex(), uuid_bytes[4:6].hex(),
                 uuid_bytes[6:8].hex(), uuid_bytes[8:10].hex(),
                 uuid_bytes[10:16].hex()])
-        elif cmd in (0x1D,):  # LC_CODE_SIGNATURE
+        elif cmd in (0x1D,):
             dataoff, datasize = struct.unpack_from(endian + "II", body, 8)
             code_signature = (dataoff, datasize)
             detail = f"dataoff={dataoff} datasize={datasize}"
-        elif cmd in (0x21, 0x2C):  # LC_ENCRYPTION_INFO(_64)
+        elif cmd in (0x21, 0x2C):
             cryptoff, cryptsize, cryptid = struct.unpack_from(endian + "III", body, 8)
             encryption = (cryptoff, cryptsize, cryptid)
             state = "encrypted regions present" if cryptid != 0 else "not encrypted"
@@ -211,11 +211,11 @@ def parse_thin(data: bytes, offset: int = 0, label: str = "") -> list[str]:
             version, sdk = struct.unpack_from(endian + "II", body, 8)
             detail = (f"platform={VERSION_MIN_COMMANDS[cmd]} "
                       f"min={decode_version(version)} sdk={decode_version(sdk)}")
-        elif cmd == 0x32 and cmdsize >= 24:  # LC_BUILD_VERSION
+        elif cmd == 0x32 and cmdsize >= 24:
             platform, minos, sdk, _ntools = struct.unpack_from(endian + "IIII", body, 8)
             detail = (f"platform={PLATFORMS.get(platform, platform)} "
                       f"minos={decode_version(minos)} sdk={decode_version(sdk)}")
-        elif cmd == (LC_REQ_DYLD | 0x28) and cmdsize >= 24:  # LC_MAIN
+        elif cmd == (LC_REQ_DYLD | 0x28) and cmdsize >= 24:
             entryoff, stacksize = struct.unpack_from(endian + "QQ", body, 8)
             detail = f"entryoff={entryoff} stacksize={stacksize}"
 
@@ -274,9 +274,9 @@ def _describe_segment(body: bytes, endian: str, is_64: bool, lines: list[str]) -
     return f"segment {segname}"
 
 
-# --------------------------------------------------------------------------
-# FAT (universal) parsing
-# --------------------------------------------------------------------------
+
+
+
 
 def parse_fat(data: bytes) -> list[str]:
     if len(data) < 8:
